@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0d12">
+<meta name="color-scheme" content="dark">
+<title>คู่มือการใช้งาน Netflix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0d12; --surface:#15171f; --surface2:#1c1f29; --line:#2a2e3b;
+  --text:#f2f3f7; --muted:#a2a8b8; --red:#e50914; --red-hover:#ff2a35; --red-soft:#ff8087;
+  --ok:#4ade80; --warn:#f5c451;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Thai","Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red-soft);outline-offset:3px;border-radius:6px}
+.wrap{width:min(760px,100% - 32px);margin-inline:auto}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(12,13,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top-row{display:flex;align-items:center;justify-content:space-between;height:52px}
+.brand{font-weight:700;font-size:17px;letter-spacing:.3px}
+.brand b{color:var(--red)}
+.top-contact{font-size:13px;color:var(--muted);padding:6px 10px;border-radius:8px}
+.top-contact:hover{color:var(--text);background:var(--surface)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--muted);white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.tabs a:hover{color:var(--text);border-color:#454a5c}
+.tabs a.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+
+/* hero */
+.hero{padding:44px 0 12px}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.15;margin:0 0 14px;font-weight:700;letter-spacing:-.5px}
+.lead{margin:0;color:var(--muted);max-width:34em}
+.flow{display:flex;flex-wrap:wrap;gap:6px 10px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.flow li{display:flex;align-items:center;gap:10px}
+.flow li+li:before{content:"›";color:#5b6174}
+.flow b{color:var(--text);font-weight:600}
+
+/* sections */
+section.block{padding:40px 0 4px}
+.head{margin-bottom:16px}
+.head h2{font-size:22px;line-height:1.3;margin:0 0 4px;font-weight:700}
+.head p{margin:0;color:var(--muted);font-size:14px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid transparent;background:var(--red);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--red-hover)}
+.btn.ghost{background:transparent;border-color:#454a5c;color:var(--text)}
+.btn.ghost:hover{background:var(--surface2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+
+/* key redeem */
+.redeem{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--r);background:var(--surface);padding:22px}
+.redeem h3{margin:0 0 4px;font-size:19px}
+.redeem p{margin:0 0 14px;color:var(--muted);font-size:14px}
+
+.mini{margin:0 0 16px;padding-left:20px;color:var(--muted);font-size:14px}
+.mini li{margin:2px 0}
+.mini b{color:var(--text)}
+/* claim */
+.claim{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:22px}
+.claim .watch{margin-bottom:22px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 46px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--surface2);border:1px solid #454a5c;display:grid;place-items:center;font-weight:600;font-size:15px}
+.steps li:not(:last-child):after{content:"";position:absolute;left:15.5px;top:36px;bottom:4px;width:1px;background:var(--line)}
+.steps li:last-child{padding-bottom:0}
+.steps b{color:#fff}
+.callout{margin:0 0 20px;padding:12px 14px;border-radius:10px;background:rgba(245,196,81,.09);border:1px solid rgba(245,196,81,.28);color:#f1dfa9;font-size:14px}
+.done{margin-top:20px;padding:12px 14px;border-radius:10px;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.25);color:#b7f0cb;font-size:14px}
+
+/* faq */
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.faq details+details{margin-top:10px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:600;display:flex;justify-content:space-between;gap:12px;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--red-soft);font-size:22px;line-height:1.2}
+.faq details[open] summary:after{content:"–"}
+.faq .ans{padding:0 18px 16px;color:var(--muted);font-size:15px}
+.faq .ans a{color:var(--red-soft);text-decoration:underline}
+.start{margin-top:22px}
+/* rows */
+.rows{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px}
+.row+.row{border-top:1px solid var(--line)}
+.row-main{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.ico{font-size:26px;line-height:1.3;flex:0 0 auto}
+.row h3{margin:0 0 2px;font-size:17px;line-height:1.4}
+.row p{margin:0;color:var(--muted);font-size:14px}
+.row .btns{flex:0 0 auto;justify-content:flex-end}
+
+.note{margin:44px 0 40px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);color:var(--muted);font-size:14px}
+.note strong{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:22px 0 calc(22px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:13px;text-align:center}
+
+@media(max-width:620px){
+  .row{flex-direction:column;align-items:stretch}
+  .row .btns{justify-content:stretch}
+  .row .btns .btn{flex:1 1 100%}
+  .btns .btn{flex:1 1 auto}
+  .redeem,.claim{padding:18px}
+  .top-contact{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <a class="brand" href="#top">NETFLIX<b> GUIDE</b></a>
+      <a class="top-contact" href="#contact">ติดต่อเรา</a>
+    </div>
+    <nav class="tabs" aria-label="หมวดหมู่คู่มือ">
+      <a href="#key">🔑 ใส่คีย์</a>
+      <a href="#claim">🎬 เคลม Netflix</a>
+      <a href="#language">🇹🇭 เปลี่ยนภาษา</a>
+      <a href="#devices">📚 คลิปสอนใช้งาน</a>
+      <a href="#faq">🛠️ แก้ปัญหา</a>
+      <a href="#contact">✉️ ติดต่อเรา</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <h1>คู่มือการใช้งาน Netflix</h1>
+    <p class="lead">รวมคลิปสอนและวิธีแก้ปัญหาเบื้องต้น ทำตามลำดับด้านล่างได้เลย หรือเลือกหัวข้อที่ต้องการจากแถบด้านบน</p>
+    <ol class="flow" aria-label="ลำดับการใช้งาน">
+      <li><b>ใส่คีย์</b></li><li><b>เคลม</b></li><li><b>เข้า Netflix</b></li><li><b>ตั้งค่าภาษา</b></li>
+    </ol>
+    <div class="start"><a class="btn" href="#key">เริ่มที่นี่ ↓</a></div>
+  </div>
+
+  <!-- 1 KEY -->
+  <section class="block" id="key">
+    <div class="head"><h2>🔑 ใส่คีย์</h2><p>เปิดหน้า KEY-REDEEM เพื่อแลกคีย์ของคุณ</p></div>
+    <div class="redeem">
+      <h3>KEY-REDEEM</h3>
+      <p>กดปุ่มด้านล่างเพื่อเปิดหน้าแลกคีย์ แล้ววางคีย์ของคุณได้เลย</p>
+      <ol class="mini">
+        <li>กดปุ่มสีแดง เพื่อเปิดหน้า EpixKeys</li>
+        <li>กด <b>PASTE</b> แล้วกด <b>REDEEM</b></li>
+        <li>เสร็จแล้วกลับมาที่หน้านี้ เพื่อทำขั้นตอน “เคลม Netflix”</li>
+      </ol>
+      <div class="btns">
+        <a class="btn" href="https://epixkeys.site/" target="epixkeys_redeem">เปิดหน้า KEY-REDEEM ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 CLAIM -->
+  <section class="block" id="claim">
+    <div class="head"><h2>🎬 วิธีเคลม Netflix</h2><p>ดูคลิปและทำตามทีละขั้นตอน</p></div>
+    <div class="claim">
+      <div class="watch">
+        <a class="btn" href="https://streamable.com/fr04je" target="_blank" rel="noopener noreferrer">▶ ดูคลิปวิธีเคลม Netflix</a>
+      </div>
+      <p class="callout">เข้าหมวด <b>Inventory</b> ก่อน ไม่เช่นนั้นจะไม่แสดงรายการให้เคลม</p>
+      <ol class="steps">
+        <li>กด <b>Get Different</b></li>
+        <li>กด <b>Get a New Login</b></li>
+        <li>รอระบบสร้างข้อมูลเข้าสู่ระบบใหม่</li>
+        <li>เมื่อระบบสร้างข้อมูลเสร็จแล้ว จึงเข้าสู่ระบบ Netflix</li>
+      </ol>
+      <p class="done">✅ เรียบร้อย! เท่านี้ก็เข้าใช้งานได้แล้ว</p>
+    </div>
+  </section>
+
+  <!-- 3 LANGUAGE -->
+  <section class="block" id="language">
+    <div class="head"><h2>🇹🇭 เปลี่ยนภาษา Netflix</h2><p>ตั้งค่าเสียงเป็นภาษาไทย</p></div>
+    <div class="rows">
+      <div class="row">
+        <div class="row-main"><span class="ico" aria-hidden="true">🇹🇭</span>
+          <div><h3>เปลี่ยนภาษา Netflix ให้พูดไทย</h3><p>วิธีตั้งค่าภาษาเสียงให้เป็นภาษาไทย</p></div></div>
+        <div class="btns"><a class="btn" href="https://streamable.com/u4k83y" target="_blank" rel="noopener">▶ ดูวิธีตั้งค่า</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 DEVICES -->
+  <section class="block" id="devices">
+    <div class="head"><h2>📚 คลิปสอนใช้งาน</h2><p>เลือกอุปกรณ์ของคุณ</p></div>
+    <div class="rows">
+      <div class="row">
+        <div class="row-main"><span class="ico" aria-hidden="true">🍎</span>
+          <div><h3>iOS (iPhone / iPad)</h3><p>สอนใช้งาน และวิธีแก้ปัญหาวางลิงก์แล้วเข้า Netflix ไม่ได้</p></div></div>
+        <div class="btns">
+          <a class="btn" href="https://streamable.com/ixv85g" target="_blank" rel="noopener">▶ สอนใช้งาน iOS</a>
+          <a class="btn ghost" href="https://streamable.com/stxdsc" target="_blank" rel="noopener">🛠️ แก้ปัญหาลิงก์</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-main"><span class="ico" aria-hidden="true">🤖</span>
+          <div><h3>Android</h3><p>คู่มือสำหรับโทรศัพท์ Android</p></div></div>
+        <div class="btns"><a class="btn" href="https://streamable.com/m4wzbl" target="_blank" rel="noopener">▶ ดูคลิปสอน</a></div>
+      </div>
+      <div class="row">
+        <div class="row-main"><span class="ico" aria-hidden="true">💻</span>
+          <div><h3>คอมพิวเตอร์</h3><p>ขั้นตอนการใช้งานผ่าน PC หรือโน้ตบุ๊ก</p></div></div>
+        <div class="btns"><a class="btn" href="https://streamable.com/tgnoud" target="_blank" rel="noopener">▶ ดูคลิปสอน</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block faq" id="faq">
+    <div class="head"><h2>🛠️ แก้ปัญหาที่พบบ่อย</h2><p>ลองทำตามนี้ก่อนทักหาเรา</p></div>
+    <details><summary>เข้าหน้าแลกคีย์ไม่ได้ หรือหน้าไม่โหลด</summary>
+      <div class="ans">ลองเปิดด้วย Chrome หรือ Safari ปิด VPN และโหมดไม่ระบุตัวตน แล้วกดปุ่มแลกคีย์อีกครั้ง</div></details>
+    <details><summary>ไม่เห็นรายการให้เคลม</summary>
+      <div class="ans">ให้เข้าหมวด <b>Inventory</b> ก่อน แล้วค่อยกด Get Different และ Get a New Login ตามขั้นตอนในหมวดเคลม</div></details>
+    <details><summary>เข้าสู่ระบบ Netflix ไม่ได้</summary>
+      <div class="ans">รอให้ระบบสร้างข้อมูลเข้าสู่ระบบใหม่เสร็จก่อนจึงเข้า Netflix ถ้ายังไม่ได้ ให้ลองกด Get a New Login อีกครั้ง</div></details>
+    <details><summary>iPhone วางลิงก์แล้วเข้า Netflix ไม่ได้</summary>
+      <div class="ans">ดูคลิปแก้ปัญหาลิงก์สำหรับ iOS ได้ที่ <a href="https://streamable.com/stxdsc" target="_blank" rel="noopener">คลิกที่นี่</a></div></details>
+    <details><summary>คลิปเล่นไม่ได้</summary>
+      <div class="ans">คลิปจะเปิดที่เว็บ Streamable ให้ลองอัปเดตแอปหรือเปลี่ยนเบราว์เซอร์ (Chrome หรือ Safari) แล้วกดดูอีกครั้ง</div></details>
+    <details><summary>ทำแล้วยังไม่สำเร็จ</summary>
+      <div class="ans">ทักหาเราทาง Facebook ได้เลย แนบภาพหน้าจอที่ติดปัญหามาด้วยจะช่วยได้เร็วขึ้น</div></details>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block" id="contact">
+    <div class="head"><h2>✉️ ติดต่อเรา</h2><p>สอบถามหรือขอความช่วยเหลือ</p></div>
+    <div class="rows">
+      <div class="row">
+        <div class="row-main"><span class="ico" aria-hidden="true">💬</span>
+          <div><h3>Facebook</h3><p>ทักมาได้เลยถ้าติดปัญหาหรือทำตามคลิปแล้วไม่สำเร็จ</p></div></div>
+        <div class="btns"><a class="btn" href="https://www.facebook.com/share/1Hn4kgxA1p/" target="_blank" rel="noopener">ติดต่อทาง Facebook ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="note"><strong>คำแนะนำ:</strong> คลิปทั้งหมดจะเปิดใน Streamable ในแท็บใหม่ หากเล่นไม่ได้ ลองเปลี่ยนเบราว์เซอร์หรืออัปเดตแอปเป็นเวอร์ชันล่าสุด</p>
+</main>
+
+<footer><div class="wrap">NETFLIX GUIDE • คู่มือการใช้งานสำหรับลูกค้า</div></footer>
+
+<script>
+(function(){
+  var tabs=document.querySelector('.tabs');
+  var links=[].slice.call(tabs.querySelectorAll('a'));
+  var items=links.map(function(a){
+    var el=document.getElementById(a.getAttribute('href').slice(1));
+    return el?{a:a,el:el}:null;
+  }).filter(Boolean);
+  var current=null,ticking=false;
+
+  function setActive(a){
+    if(a===current) return;
+    current=a;
+    links.forEach(function(l){l.classList.toggle('on',l===a)});
+    if(a){ // scroll only the tab strip, never the page
+      var target=a.offsetLeft-(tabs.clientWidth-a.offsetWidth)/2;
+      try{tabs.scrollTo({left:target,behavior:'smooth'})}catch(e){tabs.scrollLeft=target}
+    }
+  }
+  function update(){
+    ticking=false;
+    var header=document.querySelector('.top');
+    var line=(header?header.offsetHeight:0)+24, found=null;
+    for(var i=0;i<items.length;i++){
+      if(items[i].el.getBoundingClientRect().top<=line) found=items[i].a;
+    }
+    // at page bottom, last section wins
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4&&items.length) found=items[items.length-1].a;
+    setActive(found);
+  }
+  function onScroll(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  links.forEach(function(a){a.addEventListener('click',function(){setActive(a)})});
+  update();
+})();
+</script>
+</body>
+</html>
